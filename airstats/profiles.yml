@@ -1,0 +1,16 @@
+airstats:
+  outputs:
+    dev:
+      type: snowflake
+      account: dibkyxo-nc59653
+      user: dbt
+
+      role: TRANSFORM
+      private_key: "-----BEGIN ENCRYPTED PRIVATE KEY-----\nMIIFNTBfBgkqhkiG9w0BBQ0wUjAxBgkqhkiG9w0BBQwwJAQQVeWeyAGE0VoWYYfJ\nPyf1+wICCAAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEI7YkOonY5Msbwn8\njdt9bzcEggTQchMoYz2VS1wySI5R3XPmyFVR2/MxwUnkMaC2yjkejE0EbfJ3FUzY\niodInklsmGpDOzQ1jQ5QlyMay1pM2ZbqU1zrhWYM8IiQDyjX6kCbxldoLQ0O8dHB\nevuSSoMh8gnOcKT3Lgn7PRKswvvmZ2+w+U/+ElJ9QKx1HqUiYmXpjQFLYcIItrxa\nqtE27L2bOOvA8z7koZCjDOrO9dVouJbI9+AtQnTnJpQ8uZ04fDSUmDuCTpaVadV4\nknkKvYw9zRjwE1rvmOBdGLURg8269D0POwLw/ys5nJ176S1pFJxk/FvEnzi34Vk/\niYtvyUlf6F22z+4UvrJvf1llu95ZxNrQuogES0C4PfMXJRFh5UWmXYXS4zedLkWt\nMuqSO9WYlPG3L/9wjPhyM8FcshxQG4lvjXBh5KEwMLGFyJlM1E+HVIfCsBPeC53u\n6PkgVxOB7zoIpu3zjQfc0RbI7LCO7/WlDTzKoFdci6hM1b0SpAX6gOjfv9aG5nvH\nnodhhThVmo/QfuMNc2ZiXpW5AosEE2HQts0bsIhetY3DKVc9gGqVIjXzU61dj9L5\nftMGEhvVOTNk2o1Fs3URKqAr6qGjmxuAH/81hlPMxLseeKcl/zcJDYq9QBPaVJ1J\nHrrYcq/h9fQvIQwJ827KKN2fB7XG/CQcjLrSEA2qa+4Edls0+UFp5isgs48xdL+y\nh6BRbvzkhrtSKMkKd8ptDrDypKf0TJcrDnHKhlOwVhLC+InOYHxcq3R6a1cw+MJ1\njbUSH6I+NG8SZ18RtmZyjtbS9xKyQQh+tPlmghr9hVxsd3CB0mHLc1s5Qaa7urEc\n5/kf7c2uGhJuHybUvRMgv8kMv1cgN31wheOXO5DcKOsd/pEiyUr0J1RyDxBgNwiR\n3dUPRHQDwVOluUg1u6GzLybGKTVfh8ST8ZGXdajKiPlqBrKsdZ8bM5inWYKt8KSA\nbOC9aO+DGLe+MxP6wLjXOwHqCHdJgHN4Lcdtedj/Wu2K5kRn+QEE4pGpmz3jWf8j\nclPW0dfPuJ/rQDse8eSFnS6xqfEj6c6/Ca/IjyifPk7zxNyUG9U5uh8jCEba6jLR\nXPoNIVjStTn+jWF/+H5Gfwq6GSr7h6/dsDESa3FLwUx0a0zlsQiqZl5Aldy75I8Z\n6t/jgiIkYHeLaTjsWvgTnMy13siDKa+w60zx2WHQKMq2k6Gk0xrs5EOa4sl7xuAW\n4s5H2u+ZR8swDkaW5GspMeYAFyoPEv49mC2GJbLbgPnyk0miUgHGBrM0NaPfEHp5\nw8rAAxBY3aI10na6dGId1ZC87k7nG4LaPeguK3VY3I/jZde8umlg0lfsB357rJb+\nnEJ+NWaRUi/TRrt0xTbCuC2eiOShY/hW/lRzKqnRen3AgxJWi5mlFpECVZfzD7IW\nczZx1xy7ZowCrAAF2R8U7mKBe9W3o9UOgTQef/WollkSXwVeKL1uUifgj+NnJNPE\nr2ZCBa3qltTn/5UivghCZjKUrIrQErvvZRhCGS2dNPvvThzxXt5UaRcWWTtTXUzB\nkoKtYSoM7kMTYkTYu9LIF9TDl1GRZOWQFaqy025C50f1FWHncQ4PgEu6ArzhXwoZ\n5wIn7JjU2qxhuPZwzCgMIa2GNsHmaINhetweYFk6uYmmsFJzM0FAM/Y=\n-----END ENCRYPTED PRIVATE KEY-----\n"
+      private_key_passphrase: q
+
+      database: AIRSTATS
+      schema: DEV
+      threads: 1
+      warehouse: COMPUTE_WH
+  target: dev
