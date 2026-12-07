@@ -1,0 +1,7 @@
+snapshots:
+  - name: scd_airports
+    relation: ref("silver_airports")
+    config:
+      strategy: check
+      unique_key: airport_ident
+      check_cols: all

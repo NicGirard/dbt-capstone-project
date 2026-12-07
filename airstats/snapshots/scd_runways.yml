@@ -1,0 +1,7 @@
+snapshots:
+  - name: scd_runways
+    relation: ref("silver_runways")
+    config:
+      strategy: check
+      unique_key: runway_id
+      check_cols: all

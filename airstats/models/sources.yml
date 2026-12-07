@@ -1,0 +1,15 @@
+sources:
+  - name: airstats
+    schema: raw
+    tables:
+      - name: airports
+        description: Global airport data from all over the world
+
+      - name: comments
+        identifier: airport_comments
+        description: User comments about airports
+        config:
+          loaded_at_field: loaded_at
+
+      - name: runways
+        description: Runway information for each airport

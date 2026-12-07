@@ -1,0 +1,10 @@
+--Snapshot validation query
+WITH CTE_COUNT_VERSIONS AS (
+    SELECT AIRPORT_IDENT, COUNT(*)
+    FROM {{ ref("scd_airports") }}
+    GROUP BY AIRPORT_IDENT
+    HAVING COUNT(*) > 1
+)
+SELECT *
+FROM {{ ref("scd_airports") }}
+WHERE AIRPORT_IDENT IN (SELECT AIRPORT_IDENT FROM CTE_COUNT_VERSIONS)

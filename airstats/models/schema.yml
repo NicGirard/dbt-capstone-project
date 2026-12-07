@@ -1,0 +1,100 @@
+models:
+  - name: silver_airports
+    description: "Complete list of airports and their current information details."
+    columns:
+      - name: airport_ident
+        description: "Identifier for the airport."
+        data_tests:
+          - unique
+          - not_null
+      - name: airport_type
+        description: "Type of airport."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["small_airport", "heliport", "closed", "medium_airport", "seaplane_base", "large_airport", "balloonport"]
+      - name: airport_name
+        description: "Name of the airport."
+        data_tests:
+          - not_null
+      - name: airport_lat
+        description: "Latitude coordinate of the airport."
+        data_tests:
+          - not_null
+      - name: airport_long
+        description: "Longitude coordinate of the airport."
+        data_tests:
+          - not_null
+      - name: continent
+        description: "Continent associated with the airport."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["NA", "SA", "AS", "EU", "AF", "OC", "AN"]
+      - name: iso_country
+        description: "ISO country code associated with the airport."
+      - name: iso_region
+        description: "ISO region code associated with the airport."
+
+  - name: silver_comments
+    description: "Complete list of all user comments on airports."
+    columns:
+      - name: comment_id
+        description: "Identifier for the comment."
+        data_tests:
+          - unique
+          - not_null
+      - name: airport_ident
+        description: "Identifier for the airport associated with the comment."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_airports')
+                field: airport_ident
+              config:
+                severity: warn
+      - name: comment_timestamp
+        description: "Timestamp when the comment was created."
+        data_tests:
+          - not_null
+      - name: member_nickname
+        description: "Nickname of the member who created the comment."
+      - name: comment_subject
+        description: "Subject or title of the comment."
+      - name: comment_body
+        description: "Text content of the comment."
+      - name: loaded_at
+        description: "Timestamp when the comment record was loaded."
+
+  - name: silver_runways
+    description: "Complete list of runways and their current information details."
+    columns:
+      - name: runway_id
+        description: "Identifier for the runway."
+        data_tests:
+          - unique
+          - not_null
+      - name: airport_ident
+        description: "Identifier for the airport associated with the runway."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_airports')
+                field: airport_ident
+              config:
+                severity: warn
+      - name: runway_length_ft
+        description: "Length of the runway in feet."
+      - name: runway_width_ft
+        description: "Width of the runway in feet."
+      - name: runway_surface
+        description: "Surface type or material of the runway."
+      - name: runway_lighted
+        description: "Indicates whether the runway is lighted."
+        data_type: boolean
+      - name: runway_closed
+        description: "Indicates whether the runway is closed."
+        data_type: boolean
