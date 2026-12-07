@@ -3,7 +3,7 @@ models:
     description: "Complete list of airports and their current information details."
     columns:
       - name: airport_ident
-        description: "Identifier for the airport."
+        description: "{{ doc('airport_ident_doc')}}"
         data_tests:
           - unique
           - not_null
@@ -22,10 +22,18 @@ models:
         description: "Latitude coordinate of the airport."
         data_tests:
           - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: -90
+                max_value: 90
       - name: airport_long
         description: "Longitude coordinate of the airport."
         data_tests:
           - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: -180
+                max_value: 180
       - name: continent
         description: "Continent associated with the airport."
         data_tests:
@@ -36,6 +44,11 @@ models:
         description: "ISO country code associated with the airport."
       - name: iso_region
         description: "ISO region code associated with the airport."
+        tests:
+          - dbt_expectations.expect_column_values_to_match_like_pattern:
+              arguments:
+                like_pattern: "__-%"
+
 
   - name: silver_comments
     description: "Complete list of all user comments on airports."
@@ -88,8 +101,16 @@ models:
                 severity: warn
       - name: runway_length_ft
         description: "Length of the runway in feet."
+        tests:
+          - dbt_expectations.expect_column_max_to_be_between:
+              arguments:
+                max_value: 50000
       - name: runway_width_ft
         description: "Width of the runway in feet."
+        tests:
+          - dbt_expectations.expect_column_max_to_be_between:
+              arguments:
+                max_value: 20000
       - name: runway_surface
         description: "Surface type or material of the runway."
       - name: runway_lighted
