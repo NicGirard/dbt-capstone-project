@@ -36,3 +36,6 @@ models:
       +materialized: table
     silver:
       +materialized: table
+
+data_tests:
+  +store_failures: true
